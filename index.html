@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusSphere | Нейро-трекер</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div id="brain-container"></div>
+        <div class="intro-text">
+            <h1>FocusSphere</h1>
+            <p>«Твой разум — это вселенная. <br>Научись управлять её энергией.»</p>
+        </div>
+    </div>
+
+    <div id="main-app-content">
+
+        <div class="top-bar">
+            <div class="nav-item" onclick="toggleReminder()">
+                <span class="nav-icon">🔔</span>
+                <span class="nav-badge">1</span>
+                <div class="nav-dropdown" id="reminder-dropdown">
+                    <h4>📅 Напоминание</h4>
+                    <p>Сеанс начнется через 15 минут.</p>
+                    <small>Специалист: Елена Власова</small>
+                    <button class="join-btn">Подключиться</button>
+                </div>
+            </div>
+            
+            <div class="nav-item user-profile" onclick="openLogin()">
+                <span class="nav-icon">👤</span>
+                <span class="user-name" id="profile-name">Гость</span>
+            </div>
+        </div>
+
+        <div id="calm-overlay" class="calm-overlay">
+            <div class="breathing-circle"></div>
+            <h2>Слишком много суеты...</h2>
+            <p>Вдох... и медленный выдох...</p>
+        </div>
+
+        <div class="app-container">
+            <section class="sphere-section">
+                <div class="sphere-wrapper">
+                    <div id="focus-sphere" class="sphere"></div>
+                    <div class="score-display">
+                        <span id="score-val">100</span>%
+                        <small>Индекс Фокуса</small>
+                    </div>
+                </div>
+                <div class="status-text" id="status-text">Состояние: Поток</div>
+
+                <div class="emergency-help">
+                    <h4>🚨 Скорая помощь (Urgent)</h4>
+                    <p>Номер предназначен только для острых кризисных состояний.</p>
+                    <a href="tel:+380800331800" class="emergency-number">+380 800 33 18 00</a>
+                </div>
+            </section>
+
+            <section class="data-section">
+                <h1>FocusSphere <span style="font-size:0.5em; opacity:0.5;">v.3.0</span></h1>
+                
+                <div class="graph-container">
+                    <svg id="focus-graph" viewBox="0 0 300 100" preserveAspectRatio="none">
+                        <polyline id="graph-line" points="0,100 300,100" />
+                    </svg>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card"><h3>Движение</h3><p id="mouse-stat">Спокойно</p></div>
+                    <div class="card"><h3>Скролл</h3><p id="scroll-stat">Пауза</p></div>
+                    <div class="card"><h3>Клики</h3><p id="click-stat">0 / сек</p></div>
+                </div>
+
+                <div class="recommendation-box" id="recommendation">
+                    "Система калибруется... Веди себя естественно."
+                </div>
+
+                <div class="dummy-content">
+                    <h3>Зона анализа поведения</h3>
+                    <p>FocusSphere считывает микродвижения. Плавно читайте — индекс растет. Резкие движения окрасят сферу в красный.</p>
+                </div>
+
+                <div class="manual-section">
+                    <h2>🧠 Протоколы восстановления</h2>
+                    <details class="manual-card panic"><summary><span class="icon">⚡</span>Тревожность<span class="arrow">▼</span></summary><div class="manual-content"><p><strong>Метод 4-7-8:</strong> Вдох (4 сек), Задержка (7 сек), Выдох (8 сек). Повтори 4 раза.</p></div></details>
+                    <details class="manual-card procrastination"><summary><span class="icon">🐢</span>Прокрастинация<span class="arrow">▼</span></summary><div class="manual-content"><p><strong>Правило 5 минут:</strong> Договорись поработать всего 5 минут.</p></div></details>
+                    <details class="manual-card burnout"><summary><span class="icon">🔋</span>Выгорание<span class="arrow">▼</span></summary><div class="manual-content"><p><strong>NSDR:</strong> Закрой глаза и посиди в полной тишине 10 минут.</p></div></details>
+                    <details class="manual-card chaos"><summary><span class="icon">🌪️</span>Хаос в мыслях<span class="arrow">▼</span></summary><div class="manual-content"><p><strong>Выгрузка мозга:</strong> Выпиши все мысли на лист бумаги списком.</p></div></details>
+                    <details class="manual-card anger"><summary><span class="icon">💢</span>Гнев / Раздражение<span class="arrow">▼</span></summary><div class="manual-content"><p><strong>Сброс:</strong> Встань, выпей холодной воды и посмотри в окно на 1 минуту.</p></div></details>
+                </div>
+
+                <div class="category-section">
+                    <h2>🛠️ Наши программы</h2>
+                    <p class="manual-subtitle">Запишитесь на комплексную программу</p>
+                    <div class="category-grid">
+                        <div class="category-card">
+                            <span class="cat-icon">👨‍👩‍👧‍👦</span>
+                            <h4>Семейная терапия</h4>
+                            <p>Восстановление отношений и коммуникации. <br> **~ 1500 ₴ / сессия**</p>
+                            <button class="book-category-btn" onclick="openCategoryBooking('Семейная терапия', 1500, 'elena')">Записаться</button>
+                        </div>
+                        <div class="category-card">
+                            <span class="cat-icon">📈</span>
+                            <h4>Групповой Коучинг (8 недель)</h4>
+                            <p>Программа по развитию эмоционального интеллекта. <br> **~ 5600 ₴ / курс**</p>
+                            <button class="book-category-btn" onclick="openCategoryBooking('Групповой Коучинг', 5600, 'mark')">Записаться</button>
+                        </div>
+                        <div class="category-card">
+                            <span class="cat-icon">📝</span>
+                            <h4>Тест на СДВГ (ADHD)</h4>
+                            <p>Комплексная нейропсихологическая диагностика. <br> **~ 900 ₴ / тест**</p>
+                            <button class="book-category-btn" onclick="openCategoryBooking('Тест на СДВГ', 900, 'irina')">Записаться</button>
+                        </div>
+                         <div class="category-card">
+                            <span class="cat-icon">🧘</span>
+                            <h4>Аутотренинг (5 сессий)</h4>
+                            <p>Техники саморегуляции для снятия стресса. <br> **~ 3800 ₴ / курс**</p>
+                            <button class="book-category-btn" onclick="openCategoryBooking('Аутотренинг', 3800, 'elena')">Записаться</button>
+                        </div>
+                        <div class="category-card">
+                            <span class="cat-icon">💼</span>
+                            <h4>Карьерный консалтинг</h4>
+                            <p>Поиск мотивации и профессиональное самоопределение. <br> **~ 2000 ₴ / сессия**</p>
+                            <button class="book-category-btn" onclick="openCategoryBooking('Карьерный консалтинг', 2000, 'mark')">Записаться</button>
+                        </div>
+                        <div class="category-card">
+                            <span class="cat-icon">💤</span>
+                            <h4>Коррекция сна</h4>
+                            <p>Протоколы для борьбы с бессонницей и улучшения режима. <br> **~ 1400 ₴ / сессия**</p>
+                            <button class="book-category-btn" onclick="openCategoryBooking('Коррекция сна', 1400, 'irina')">Записаться</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specialists-section">
+                    <h2>👥 Найти специалиста</h2>
+                    <p class="manual-subtitle">Индивидуальная профессиональная терапия</p>
+                    <div class="spec-card">
+                        <div class="spec-avatar">👩‍⚕️</div>
+                        <div class="spec-info">
+                            <h4>Елена Власова</h4><span class="spec-tag">КПТ-терапия</span>
+                            <p>Тревожные расстройства, панические атаки.</p>
+                            <div class="spec-footer"><span class="price">1200 ₴</span><button class="book-btn" onclick="openBooking('elena', 'Елена Власова', 1200)">Записаться</button></div>
+                        </div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-avatar">👨‍💼</div>
+                        <div class="spec-info">
+                            <h4>Марк Соловьев</h4><span class="spec-tag">Гештальт</span>
+                            <p>Выгорание, поиск себя, агрессия.</p>
+                            <div class="spec-footer"><span class="price">1500 ₴</span><button class="book-btn" onclick="openBooking('mark', 'Марк Соловьев', 1500)">Записаться</button></div>
+                        </div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-avatar">🧠</div>
+                        <div class="spec-info">
+                            <h4>Ирина Бойко</h4><span class="spec-tag">Нейропсихолог</span>
+                            <p>СДВГ, тайм-менеджмент, когнитивные навыки.</p>
+                            <div class="spec-footer"><span class="price">1800 ₴</span><button class="book-btn" onclick="openBooking('irina', 'Ирина Бойко', 1800)">Записаться</button></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mental-health-article">
+                    <h2>💡 Глубокое погружение: 10 принципов ментального здоровья</h2>
+                    
+                    <ol>
+                        <li>
+                            <p><strong>Научитесь менять собственную оценку ситуаций.</strong> На нас влияют не события, а значение, которое мы им придаем. В когнитивно-поведенческой терапии существует модель АВС, в которой А – это исходное событие, а С – реакция. Революция поведенческой психологии произошла, когда нашли составляющую В. Она отвечает за собственную оценку. «Эмоциональная реакция не возникает по схеме: «Пошел дождь, и мне стало грустно». Это, скорее, выглядит так: «Пошел дождь, я вспомнил, что прошло лето, а я не отдохнул, и мне стало грустно», – объясняет Паробий. Поменяв собственную оценку ситуации, мы изменим реакцию на нее. Когда мы учимся работать с этим, нужно задавать себе вопрос: это событие – действительно катастрофа или я просто привык так его воспринимать? Важно искать рациональные «за» и «против» того, как мы думаем об этой ситуации.</p>
+                        </li>
+                        <li>
+                            <p><strong>Действуйте.</strong> Резильентно-формирующее поведение опирается на заботу о себе и удовлетворение потребностей в движении, сне и здоровом питании. Психолог и создатель одной из ветвей когнитивно-поведенческой терапии Стивен Гейз не начинает работу с пациентами, пока не настроит их сон, активность и питание. Паробий отмечает: прожить день без движения – это как получить инъекцию антидепрессантов, а депривация сна аналогична добровольной эвтаназии. «Мы жертвуем сном и проводим дни за компьютером, и в результате капля дождя или косой взгляд вызывают у нас стресс», – добавляет Паробий.</p>
+                        </li>
+                        <li>
+                            <p><strong>Составьте «азбуку ресурса».</strong> Это игра, в которой на каждую букву алфавита надо написать источник удовольствия. В результате вы получаете список действий, которые всегда будут улучшать эмоциональное состояние. Хорошо, если там будут дела, которые можно сделать сразу, например, включить любимую музыку, а также более сложные, требующие планирования.</p>
+                        </li>
+                        <li>
+                            <p><strong>Укрепляйте социальные связи.</strong> Люди – стадные существа. Безопасность, которую мы испытываем от общения с себе подобными, положительно влияет на работу головного мозга. Особенно терапевтическим является персональное общение – оно существенно более полезное, чем контакт в мессенджерах. Большое количество важной информации передается через невербальные каналы. Поэтому, если есть необходимость, поговорите с кем-то вслух – в крайнем случае по телефону, но лучше лично.</p>
+                        </li>
+                        <li>
+                            <p><strong>Решайте проблемы, а не избегайте их.</strong> Вызовы и задачи – неотъемлемая часть жизни. Чем больше мы стараемся от них отгородиться, тем сложнее их преодолеть, когда мы в конце концов с ними сталкиваемся. «Вместо того, чтобы держать проблемы за закрытыми дверями, их надо выпустить, выстроить в очередь и постепенно решать», – советует Паробий.</p>
+                        </li>
+                        <li>
+                            <p><strong>Практикуйте майндфулнес и медитацию.</strong> Паробий сравнивает эти практики со спортзалом для префронтальной коры мозга, которая контролирует скорость эмоциональных реакций. Практики осознанности помогают удерживать этот контроль. Это происходит благодаря умению концентрироваться на ощущениях тела, дыхании и потоке мыслей без того, чтобы в них погружаться.</p>
+                        </li>
+                        <li>
+                            <p><strong>Определите собственные ценности.</strong> «Представьте, что плывете на корабле без инструментов и карт и не можете определить направление движения. Но над вами – небо и звезды, по которым можно понять, куда прокладывать путь. В жизни этими звездами служат ваши ценности», – объясняет Паробий. Составьте список ценностей, сформулированных с помощью глаголов, это сделает их более достижимыми и конкретными. Например, ценность «заботиться о себе» будет более правильной, чем ценность «здоровье». Ведь если вдруг вы заболеете, это не только повлияет на самочувствие и настроение, но и ударит по главной ценности. А заботиться о здоровье можно и во время болезни, и будучи абсолютно здоровым.</p>
+                        </li>
+                        <li>
+                            <p><strong>Заведите дневник состояний и эмоций.</strong> Когда у вас меняется настроение, ставьте все на паузу и спрашивайте себя: какая мысль пронеслась у меня в голове? Попробуйте ее сформулировать и проанализировать. Представим, что вы встретили коллегу, а она не поздоровалась. Вы решили, что она обиделась, и это вызвало у вас тревогу. В дневник вы записываете тезис: «Коллега обижается на меня». Добавляете факты, которые подкрепляют эту мысль или противоречат ей, ищете альтернативные причины, почему она могла не поздороваться. Это поможет рационализировать чувства и повлиять на составляющую В из модели АВС.</p>
+                        </li>
+                        <li>
+                            <p><strong>Анализируйте мнения с учетом того, полезны ли они для вас.</strong> Например, началось холодное время года, и вы опечалились из-за того, что не съездили в отпуск летом. Задумайтесь, полезно ли так думать и приближает ли это вас к вашим главным ценностям. Предположите, что будет, если вы будете думать иначе, и исходите из того, что будет полезным для вас.</p>
+                        </li>
+                        <li>
+                            <p><strong>Представьте, что общаетесь с собой с позиции подруги или друга.</strong> Что бы вы сказали близкому человеку, если бы он думал то, что вы сейчас? Когда мы меняем позицию на дружескую, становимся значительно более сострадательными, чем когда даем слово внутреннему критику.</p>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div style="height: 50px;"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="chat-trigger" onclick="toggleChat()">
+        <span class="chat-icon">🧠</span>
+        <div class="chat-notification" id="chat-alert">!</div>
+    </div>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header"><span>Mind Guide</span><button class="close-chat" onclick="toggleChat()">×</button></div>
+        <div class="chat-messages" id="chat-messages"><div class="message bot">Привет. Я анализирую твое состояние.</div></div>
+        <div class="chat-input-area"><input type="text" id="user-input" placeholder="Как ты?" onkeypress="handleEnter(event)"><button onclick="sendMessage()">➤</button></div>
+    </div>
+
+    <div id="booking-modal" class="booking-modal">
+        <div class="booking-content">
+            <button class="close-booking" onclick="closeBooking()">×</button>
+            <div id="step-1" class="booking-step active">
+                <h3 id="booking-title">Запись</h3>
+                <p class="modal-subtitle">Выберите свободное время на завтра:</p>
+                <div class="slots-grid" id="slots-container"></div>
+                <div class="modal-footer">
+                    <p class="total-price">К оплате: <span id="modal-price">0</span> ₴</p>
+                    <button class="action-btn disabled" id="to-payment-btn" onclick="goToPayment()">Перейти к оплате</button>
+                </div>
+            </div>
+            <div id="step-2" class="booking-step">
+                <h3>Безопасная оплата</h3>
+                <p class="modal-subtitle">Введите данные карты (тестовый режим)</p>
+                <form class="payment-form" onsubmit="processPayment(event)">
+                    <input type="text" placeholder="Номер карты" class="card-input" required>
+                    <div class="row">
+                        <input type="text" placeholder="MM/YY" class="card-input" required>
+                        <input type="text" placeholder="CVC" class="card-input" required>
+                    </div>
+                    <button type="submit" class="action-btn pay-btn">Оплатить <span id="pay-amount"></span> ₴</button>
+                </form>
+                <button class="back-btn" onclick="backToSlots()">← Назад</button>
+            </div>
+            <div id="step-3" class="booking-step">
+                <div class="success-icon">✅</div>
+                <h3>Вы успешно записаны!</h3>
+                <p>Сохраните контакты специалиста для связи:</p>
+                <div class="contact-card">
+                    <div class="contact-row"><span class="c-label">Специалист:</span><span class="c-val" id="final-doctor-name"></span></div>
+                    <div class="contact-row"><span class="c-label">Время:</span><span class="c-val" id="final-time"></span></div>
+                    <hr>
+                    <div class="contact-row"><span class="c-label">Telegram:</span><a href="#" class="c-link" id="final-tg">@doctor</a></div>
+                    <div class="contact-row"><span class="c-label">Zoom Link:</span><a href="#" class="c-link" id="final-zoom">zoom.us/j/123...</a></div>
+                </div>
+                <button class="action-btn" onclick="closeBooking()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="booking-modal">
+        <div class="booking-content">
+            <button class="close-booking" onclick="closeLogin()">×</button>
+            <h3>Личный кабинет</h3>
+            <p class="modal-subtitle">Войдите, чтобы сохранить прогресс</p>
+            <form class="payment-form" onsubmit="handleLogin(event)">
+                <input type="text" placeholder="Email или телефон" class="card-input" required>
+                <input type="password" placeholder="Пароль" class="card-input" required>
+                <button type="submit" class="action-btn pay-btn" id="login-btn">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
